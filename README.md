@@ -1,99 +1,118 @@
 # Library Management System
 
-A command-line library management system built in Python using Object-Oriented Programming (OOP).
+A command-line Library Management System built in Python using Object-Oriented Programming (OOP) and file handling.
 
 *Ghulam Mustafa Nohrio — University of Sindh, Laar Campus Badin*
 
-Built during my Python fundamentals learning to practice OOP, file handling, and exception handling.
+Built during Week 3 of my Python Fundamentals learning journey.
 
 ---
 
-## What it does
-
-Manages books and members for a library. Data is stored in text files so it is available the next time the program runs.
+## Features
 
 *Books*
 
-- Add a book (prevents duplicate IDs)
-- Search for a book by ID
+- Add books with duplicate ID validation
+- Search books by ID
 - Display all books
-- Remove a book
+- Remove books
 
 *Members*
 
-- Add a member (prevents duplicate IDs)
-- Display all members with their borrowed books
-- Remove a member
+- Add members with duplicate ID validation
+- Display members and their borrowed books
+- Remove members
 
 *Borrowing*
 
-- Borrow a book (checks availability and limits members to 3 borrowed books)
-- Return a book
+- Borrow and return books
+- Check book availability
+- Enforce a maximum of 3 borrowed books per member
 
 ---
 
-## How to run
+## Concepts Used
+
+- Object-Oriented Programming (OOP)
+- Classes and Objects
+- Constructors ("__init__")
+- Class & Instance Variables
+- File Handling
+- CSV File Operations
+- Exception Handling
+- Object Composition
+- Python Modules and Imports
+
+---
+
+## Project Structure
+
+```
+library-management-system/
+├── main.py         _ program entry point, menu loop
+├── library.py      _ Library class with all operations
+├── book.py         _ Book class
+├── member.py       _ Member class
+├── books.csv       # created automatically
+├── members.csv     # created automatically
+├── .gitignore
+└── README.md
+```
+
+Each class is stored in its own module, while "main.py" serves as the program entry point.
+
+---
+
+## How to Run
 
 git clone https://github.com/MustafaNohrio/library_management_system.git
-cd library_management_system
-python library.py
+cd library-management-system
+python main.py
 
-No external libraries are required. The project runs with Python 3.11+.
-
-On the first run, "books.txt" and "members.txt" may not exist. The program handles this automatically and starts with an empty library.
+No external libraries are required.
 
 ---
 
 ## Classes
 
-**`Book`**
+**`Book ("book.py")`**
 Stores name, author, book ID, and availability status.
 `__str__` is implemented so printing a book object shows readable information.
 
-**`Member`**
+**`Member ("member.py")`**
 Stores first name, last name, member ID, and a list of borrowed book objects.
 Email is generated automatically from the name.
 
-**`Library`**
+**`Library ("library.py")`**
 Contains all the logic — add, remove, search, borrow, return, display.
-Saves and loads data from `books.txt` and `members.txt` using file handling.
+Saves and loads data from `books.csv` and `members.csv` using file handling.
 `library_name` is a class variable shared across all Library instances.
 
 ---
 
-## What I learned building this
+## What I Learned
 
-**Combining OOP with file handling.**
-Books and members are stored as objects in memory while the program runs.
-When something changes — a book is added, borrowed, or returned — the program writes the updated list back to a text file immediately. On startup it reads those files back and reconstructs the objects.
-
-**The difference between a class variable and an instance variable.**
-`library_name = 'GM Library'` belongs to the class — every Library object shares it.
-`self.books` belongs to each individual Library object — different branches would have different book lists.
-
-**Why duplicate checking matters.**
-Without the ID check in `add_book()`, running the program twice would load books from the file and then add them again — duplicating every entry. The check prevents this.
+- Organizing a project into multiple Python modules.
+- Connecting modules using Python imports.
+- Saving and loading objects with CSV files.
+- Converting string values back to Boolean values when reading data.
+- Separating user interface ("main.py") from application logic ("library.py").
 
 ---
 
-## Folder structure
+## Known Limitations
 
-```
-library-management-system/
-├── library.py      — all classes and main program loop
-├── books.txt       — created automatically when first book is added
-├── members.txt     — created automatically when first member is added
-└── README.md
-```
+- Borrowed books are not yet stored in "members.csv", so borrowing history is lost after restarting the program.
+- No authentication or login system.
 
 ---
 
-## Future improvements
+## Future Improvements
 
-- Split the project into multiple Python modules
-- Store data in JSON or an SQL database
-- Save borrowed books permanently
+- Save borrowed book IDs in "members.csv"
+- Search books by title or author
 - Add due dates and fines
+- Replace CSV storage with SQLite
 - Build a graphical user interface (GUI)
 
 ---
